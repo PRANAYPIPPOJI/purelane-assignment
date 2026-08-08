@@ -1,0 +1,583 @@
+/* ---------- HERO ---------- */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 150px 0 var(--sec-y);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    rgba(1,45,42,.68) 0%,
+    rgba(1,45,42,.40) 30%,
+    rgba(1,45,42,.10) 52%,
+    transparent 66%
+  );
+}
+
+@media (max-width: 900px) {
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(1,45,42,.44) 0%,
+      rgba(1,45,42,.22) 34%,
+      rgba(1,40,38,.60) 100%
+    );
+  }
+}
+
+.hero-grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 18px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy {
+  max-width: 600px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  text-shadow: 0 6px 40px rgba(2,20,19,.55);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 20px;
+  max-width: 270px;
+}
+
+.rule i {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(236,230,247,.44),
+    transparent
+  );
+}
+
+.rule svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+
+/* ---------- HERO PRODUCT ---------- */
+
+.hero-prod {
+  position: absolute;
+  right: 2%;
+  bottom: 28px;
+  width: min(50vw, 560px);
+  z-index: 2;
+  filter: drop-shadow(0 34px 54px rgba(2,20,19,.6));
+}
+
+@media (max-width: 1200px) {
+  .hero-copy {
+    max-width: 470px;
+  }
+
+  .hero-prod {
+    width: min(44vw, 440px);
+    right: 3%;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    align-items: flex-end;
+    padding-top: 132px;
+  }
+
+  .hero-copy {
+    max-width: none;
+  }
+
+  .hero-prod {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(88vw, 420px);
+    margin: 20px auto 0;
+  }
+}
+
+
+/* ---------- HERO PRODUCT SLIDER ---------- */
+
+.hstage {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+}
+
+.hslide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.hslide.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+/* ---------- PRODUCT IMAGE ---------- */
+
+.hp {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 25px 30px rgba(0,0,0,.25));
+}
+
+
+/* ---------- PRODUCT POSITIONS ---------- */
+
+.p-kbtl {
+  width: 330px;
+  height: 500px;
+  right: 100px;
+  bottom: 20px;
+}
+
+.p-tbtl {
+  width: 240px;
+  height: 420px;
+  left: 70px;
+  bottom: 50px;
+}
+
+.p-mbtl {
+  width: 230px;
+  height: 400px;
+  right: 40px;
+  bottom: 55px;
+}
+
+
+/* ---------- PRODUCT ARRANGEMENT ---------- */
+
+.p-kbtl.a {
+  right: 120px;
+  bottom: 35px;
+  z-index: 3;
+}
+
+.p-tbtl.a {
+  left: 55px;
+  bottom: 45px;
+  z-index: 2;
+}
+
+.p-kbtl.b {
+  right: 80px;
+  bottom: 35px;
+  z-index: 3;
+}
+
+.p-mbtl.b {
+  left: 75px;
+  bottom: 55px;
+  z-index: 2;
+}
+
+.p-kbtl.c {
+  right: 110px;
+  bottom: 35px;
+  z-index: 4;
+}
+
+
+/* ---------- PRICE CARD ---------- */
+
+.ptag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  min-width: 190px;
+  padding: 14px 16px;
+  border-radius: 18px;
+}
+
+.ptag .lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ptag .val {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.ptag strong {
+  font-size: 25px;
+}
+
+.ptag s {
+  opacity: .55;
+  font-size: 14px;
+}
+
+.ptag .cut {
+  display: block;
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+
+/* ---------- SLIDER DOTS ---------- */
+
+.hdots {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.hdots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(236,230,247,.35);
+  cursor: pointer;
+}
+
+.hdots button.on {
+  width: 26px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+
+/* ---------- MOBILE PRODUCT ---------- */
+
+@media (max-width: 900px) {
+
+  .hstage {
+    min-height: 400px;
+  }
+
+  .p-kbtl {
+    width: 185px;
+    height: 315px;
+  }
+
+  .p-tbtl {
+    width: 165px;
+    height: 290px;
+  }
+
+  .p-mbtl {
+    width: 160px;
+    height: 280px;
+  }
+
+  .p-kbtl.a {
+    right: 70px;
+  }
+
+  .p-tbtl.a {
+    left: 25px;
+  }
+
+  .p-kbtl.b {
+    right: 45px;
+  }
+
+  .p-mbtl.b {
+    left: 35px;
+  }
+
+  .p-kbtl.c {
+    right: 65px;
+  }
+
+  .ptag {
+    right: 10px;
+    bottom: 0;
+  }
+
+  .hdots {
+    bottom: -20px;
+  }
+}
+
+
+/* ---------- BADGE RAIL ---------- */
+
+.badges {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 96px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+  border-radius: 20px;
+}
+
+.badge {
+  text-align: center;
+  padding: 11px 4px;
+}
+
+.badge + .badge {
+  border-top: 1px solid rgba(236,230,247,.14);
+}
+
+.badge .bi {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(236,230,247,.10);
+  border: 1px solid rgba(236,230,247,.22);
+  color: var(--accent);
+}
+
+.badge .bi svg {
+  width: 19px;
+  height: 19px;
+}
+
+.badge span {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--paper-2);
+  line-height: 1.34;
+}
+
+@media (max-width: 900px) {
+  .badges {
+    display: none;
+  }
+}
+
+
+/* ---------- MOBILE BADGE STRIP ---------- */
+
+.badgestrip {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.badgestrip div {
+  flex: 1;
+  text-align: center;
+  padding: 11px 6px;
+  border-radius: 14px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--paper-2);
+  line-height: 1.3;
+}
+
+.badgestrip svg {
+  width: 18px;
+  height: 18px;
+  margin: 0 auto 6px;
+  color: var(--accent);
+}
+
+@media (min-width: 901px) {
+  .badgestrip {
+    display: none;
+  }
+}
+/* ---------- FINAL HERO PRODUCT POLISH ---------- */
+
+.hero-prod {
+  right: 5%;
+  bottom: 45px;
+  width: min(50vw, 600px);
+  overflow: visible;
+}
+
+/* Product images */
+.hp {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  filter:
+    contrast(1.03)
+    saturate(1.05)
+    drop-shadow(0 24px 28px rgba(0, 0, 0, 0.18));
+
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.hslide.on .hp {
+  transform: translateY(-4px);
+}
+
+/* Desktop product sizing */
+@media (min-width: 901px) {
+
+  .p-kbtl {
+    width: 280px;
+    height: 460px;
+  }
+
+  .p-tbtl {
+    width: 255px;
+    height: 440px;
+  }
+
+  .p-mbtl {
+    width: 245px;
+    height: 425px;
+  }
+
+  /* Slide 1 */
+  .p-kbtl.a {
+    right: 110px;
+    bottom: 25px;
+  }
+
+  /* Slide 2 */
+  .p-kbtl.b {
+    right: 75px;
+    bottom: 25px;
+  }
+
+  .p-mbtl.b {
+    left: 70px;
+    bottom: 45px;
+  }
+
+  /* Slide 3 */
+  .p-kbtl.c {
+    right: 100px;
+    bottom: 25px;
+  }
+
+  /* Price */
+  .ptag {
+    right: 5px;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 900px) {
+
+  .hero-prod {
+    right: auto;
+    bottom: auto;
+    width: min(90vw, 430px);
+    margin: 20px auto 0;
+  }
+
+  .hp {
+    filter:
+      contrast(1.03)
+      saturate(1.04)
+      drop-shadow(0 18px 22px rgba(0, 0, 0, 0.16));
+  }
+
+  .hslide.on .hp {
+    transform: translateY(-2px);
+  }
+
+  .ptag {
+    right: 10px;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+/* ---------- FINAL SLIDE 3 ARRANGEMENT ---------- */
+
+.hslide:nth-child(3) .p-mbtl {
+  left: 10px;
+  right: auto;
+  bottom: 55px;
+  width: 210px;
+  height: 370px;
+  z-index: 2;
+}
+
+.hslide:nth-child(3) .p-tbtl {
+  left: 145px;
+  bottom: 45px;
+  width: 220px;
+  height: 390px;
+  z-index: 3;
+}
+
+.hslide:nth-child(3) .p-kbtl {
+  right: 70px;
+  bottom: 35px;
+  width: 250px;
+  height: 425px;
+  z-index: 4;
+}
